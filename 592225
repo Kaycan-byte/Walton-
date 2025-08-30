@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waltons Clinic - Quality Healthcare</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        .top-header {
+            background-color: #2c7873;
+            color: white;
+            padding: 8px 0;
+            font-size: 14px;
+        }
+        
+        .header-info {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin: 5px 0;
+        }
+        
+        .info-item i {
+            margin-right: 8px;
+            color: #ffd700;
+        }
+        
+        /* Navigation */
+        .navbar {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 15px 0;
+        }
+        
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 60px;
+            width: auto;
+        }
+        
+        .topnav {
+            display: flex;
+        }
+        
+        .topnav a {
+            color: #2c7873;
+            text-decoration: none;
+            padding: 10px 15px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .topnav a:hover {
+            background-color: #e6f3f2;
+            border-radius: 4px;
+        }
+        
+        /* Main Content */
+        main {
+            padding: 30px 0;
+            min-height: calc(100vh - 200px);
+        }
+        
+        h1, h2 {
+            color: #2c7873;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            border-left: 5px solid #2c7873;
+            padding-left: 15px;
+            margin-top: 20px;
+        }
+        
+        h2 {
+            font-size: 1.8rem;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e6f3f2;
+            margin-top: 30px;
+        }
+        
+        /* Home Page Styles */
+        .open-hours {
+            background-color: #e6f3f2;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            margin: 15px 0;
+            display: inline-block;
+        }
+        
+        .clinic-image {
+            width: 100%;
+            margin: 20px 0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .clinic-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .clinic-info {
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin: 20px 0;
+        }
+        
+        .clinic-info ul {
+            margin: 15px 0;
+            padding-left: 20px;
+        }
+        
+        .clinic-info li {
+            margin-bottom: 10px;
+        }
+        
+        .website-link {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background-color: #2c7873;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+        
+        .website-link:hover {
+            background-color: #215c58;
+        }
+        
+        /* Contact Page Styles */
+        .contact-info {
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin: 20px 0;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .contact-item i {
+            font-size: 24px;
+            color: #2c7873;
+            margin-right: 15px;
+            width: 30px;
+            text-align: center;
+        }
+        
+        .map-container {
+            margin: 30px 0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Form Styles */
+        .contact-form {
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin: 20px 0;
+        }
+        
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -10px;
+        }
+        
+        .form-group {
+            flex: 1 0 300px;
+            margin: 0 10px 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c7873;
+        }
+        
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .submit-btn {
+            background-color: #2c7873;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .submit-btn:hover {
+            background-color: #215c58;
+        }
+        
+        .funders-section {
+            background-color: #e6f3f2;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 30px 0;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #2c7873;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-info {
+                flex-direction: column;
+            }
+            
+            .navbar .container {
+                flex-direction: column;
+            }
+            
+            .topnav {
+                margin-top: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .topnav a {
+                margin: 5px;
+            }
+            
+            .form-group {
+                flex: 1 0 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Header Bar -->
+    <div class="top-header">
+        <div class="container">
+            <div class="header-info">
+                <div class="info-item">
+                    <i class="fas fa-clock"></i> Mon-Fri: 9:00-17:00
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-envelope"></i> waltons@clinic.com
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-phone"></i> +2754512215
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="cliniclogo.png" alt="Waltons Clinic Logo">
+            </a>
+            <div class="topnav">
+                <a href="index.html">Home</a>
+                <a href="About.html">About</a>
+                <a href="Services.html">Services</a>
+                <a href="Contact.html">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <section id="welcome">
+            <h1>Welcome to Waltons Clinic</h1>
+            <p class="open-hours">Open 24 hours for emergency care</p>
+            
+            <div class="clinic-image">
+                <img src="walton.png" alt="Medical care at Waltons Clinic">
+            </div>
+            
+            <div class="clinic-info">
+                <p>The Walton clinic is a healthcare facility that provides outpatient medical services, offering primary care.</p>
+                
+                <p>The Walton clinic focuses on:</p>
+                <ul>
+                    <li><strong>Preventive care</strong> – Vaccinations, health screening and wellness programs to prevent diseases.</li>
+                    <li><strong>Diagnosis & Treatment</strong> – Medical examinations, diagnose illness and offer treatment plans.</li>
+                    <li><strong>Emergency Care</strong> – Minor urgent care services like wound dressing, minor fractures or infections.</li>
+                    <li><strong>Chronic Disease Management</strong> – Regular monitoring and management of conditions like diabetes and Asthma.</li>
+                </ul>
+                
+                <p>Our patients include individuals seeking medical consultations, chronic disease patients requiring long-term management, emergency cases needing urgent care, pregnant women and children seeking prenatal care and vaccinations, and elderly patients requiring geriatric care.</p>
+                
+                <a href="https://www.Waltonsclinic.co.za" class="website-link">Click here to visit our main website</a>
+            </div>
+        </section>
+
+        <section id="contact" style="display: none;">
+            <h2>Contact Details</h2>
+            
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>+2754512215</span>
+                </div>
+                
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>info@waltonsclinic.org</span>
+                </div>
+                
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <b>20 Waltons Street</b><br>
+                        uMnambithi, 3370<br>
+                        Ladysmith
+                    </div>
+                </div>
+            </div>
+            
+            <div class="map-container">
+                <iframe src="https://maps.google.com/maps?q=400%2016th%20Road%2C%20Randjespark%2C%20Midrand%2C%201685&amp;t=m&amp;z=12&amp;output=embed&amp;iwloc=near" 
+                        title="20 waltons street,uMnambithi,Ladysmith,3370" 
+                        aria-label="20 waltons street,uMnambithi,Ladysmith, 3370" 
+                        width="100%" height="350" frameborder="0" style="border:0" allowfullscreen></iframe>
+            </div>
+            
+            <h2>Send us a message</h2>
+            
+            <form class="contact-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstname">First name:</label>
+                        <input type="text" id="firstname" name="firstname" maxlength="30" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="surname">Surname:</label>
+                        <input type="text" id="surname" name="surname" maxlength="30" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email Address:</label>
+                        <input type="email" id="email" name="email" maxlength="30" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="age">Age:</label>
+                        <input type="number" id="age" name="age" min="0" max="120">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="subject">Subject:</label>
+                    <input type="text" id="subject" name="subject" maxlength="30" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Your message:</label>
+                    <textarea id="message" name="message" rows="5" maxlength="2000" placeholder="Type your message here..." required></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn">Submit</button>
+            </form>
+            
+            <div class="funders-section">
+                <h2>Funders</h2>
+                <p>We gratefully acknowledge support from our community partners and funders.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Waltons Clinic. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple navigation functionality for demonstration
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.topnav a');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Hide all sections
+                    document.getElementById('welcome').style.display = 'none';
+                    document.getElementById('contact').style.display = 'none';
+                    
+                    // Show the selected section
+                    if (this.getAttribute('href') === 'Contact.html') {
+                        document.getElementById('contact').style.display = 'block';
+                        document.title = 'Waltons Clinic - Contact Us';
+                    } else {
+                        document.getElementById('welcome').style.display = 'block';
+                        document.title = 'Waltons Clinic - Quality Healthcare';
+                    }
+                });
+            });
+            
+            // Simple form validation
+            const contactForm = document.querySelector('.contact-form');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('Thank you for your message. We will get back to you soon!');
+                    this.reset();
+                });
+            }
+        });
+    </script>
+</body>
+</html>
